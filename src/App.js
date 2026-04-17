@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 
-const PARTICIPANTS = ['B', 'G', ,'J', 'Z'];
+const PARTICIPANTS = ['B', 'G','J', 'Z'];
 
 const ExpenseSplitter = () => {
   const [items, setItems] = useState([]);
