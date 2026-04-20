@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 
-const PARTICIPANTS = ['B', 'G','J', 'Z'];
+const PARTICIPANTS = ['B', 'G', 'J', 'Z'];
 
 const ExpenseSplitter = () => {
   const [items, setItems] = useState([]);
@@ -53,6 +53,16 @@ const ExpenseSplitter = () => {
 
   const numericGlobalDiscount = parseFloat(globalDiscount) || 0;
   const finalTotal = Math.max(0, runningTotal - numericGlobalDiscount);
+
+  const handleNumericChange = (setter) => (e) => {
+    // Prende il valore e sostituisce la virgola col punto
+    let value = e.target.value.replace(',', '.');
+    
+    // Questa Regex dice: accetta solo numeri e al massimo un punto decimale
+    if (/^[0-9]*\.?[0-9]*$/.test(value)) {
+      setter(value);
+    }
+  };
 
   return (
     <div className="app-container">
@@ -107,24 +117,22 @@ const ExpenseSplitter = () => {
           <div className="input-group">
             <label>Costo Articolo (€)</label>
             <input 
-              type="number" 
-              inputMode="decimal"
-              step="0.01"
+              type="text"           
+              inputMode="decimal"   
               value={cost} 
-              onChange={(e) => setCost(e.target.value)}
-              placeholder="0,00"
+              onChange={handleNumericChange(setCost)}
+              placeholder="0.00"
             />
           </div>
           
           <div className="input-group">
             <label>Sconto dedicato (€)</label>
             <input 
-              type="number" 
-              inputMode="decimal"
-              step="0.01"
-              value={itemDiscount} 
-              onChange={(e) => setItemDiscount(e.target.value)}
-              placeholder="0,00"
+            type="text"
+            inputMode="decimal"
+            value={itemDiscount} 
+            onChange={handleNumericChange(setItemDiscount)}
+            placeholder="0.00"
             />
           </div>
 
@@ -169,11 +177,11 @@ const ExpenseSplitter = () => {
           <div className="input-group">
             <label>Sconto Totale Scontrino (€)</label>
             <input 
-              type="number" 
+              type="text"
               inputMode="decimal"
               value={globalDiscount} 
-              onChange={(e) => setGlobalDiscount(e.target.value)}
-              placeholder="Inserisci sconto finale..."
+              onChange={handleNumericChange(setGlobalDiscount)}
+              placeholder="0.00"
               style={{fontSize: '1.5rem', fontWeight: 'bold', border: '2px solid #2563eb', color: '#2563eb'}}
             />
           </div>
